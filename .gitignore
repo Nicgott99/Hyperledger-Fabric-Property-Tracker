@@ -28,6 +28,34 @@ target
 builders/
 config/
 external-chaincode/
+
+# Property Tracker specific
+api-server/wallet/
+api-server/*.log
+test-network/organizations/
+test-network/channel-artifacts/
+test-network/system-genesis-block/
+test-network/log.txt
+test-network/ledgers/
+test-network/docker/
+**/*.block
+**/*.tx
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Logs and runtime
+logs/
+*.log
+pids/
+*.pid
+
+# Backup files
+README_original.md
+*.bak
+*.backup
 install-fabric.sh
 
 # override the ignore of all config/ folders

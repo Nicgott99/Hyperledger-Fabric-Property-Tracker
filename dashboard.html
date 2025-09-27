@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyLedger - Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #ffd700;
+            font-size: 1.5em;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #ffd700;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .api-section {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        .endpoint {
+            background: rgba(255, 255, 255, 0.05);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 PropertyLedger</h1>
+            <p>Blockchain-powered Property Management System</p>
+            <p><span class="status-indicator"></span>Hyperledger Fabric Network Active</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>🎨 Advanced Interface</h3>
+                <p>Modern, professional property management interface with advanced features, search capabilities, and beautiful design.</p>
+                <a href="//" class="btn">Launch Main App</a>
+            </div>
+
+            <div class="card">
+                <h3>📱 Simple Client</h3>
+                <p>Lightweight, easy-to-use property client for basic operations. Perfect for quick property management tasks.</p>
+                <a href="/client" class="btn">Launch Simple Client</a>
+            </div>
+
+            <div class="card">
+                <h3>🔧 API Status</h3>
+                <p>Check server status and view available API endpoints for developers and integrations.</p>
+                <a href="/status" class="btn">View API Status</a>
+            </div>
+
+            <div class="card">
+                <h3>📊 Live Data</h3>
+                <p>View raw property data directly from the blockchain ledger in JSON format.</p>
+                <a href="/properties" class="btn">View Properties JSON</a>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🛠 Available API Endpoints</h3>
+            
+            <div class="endpoint">
+                <strong>GET /properties</strong><br>
+                Retrieve all properties from the blockchain
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET /properties?key=PROPERTY0</strong><br>
+                Get a specific property by ID
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET /properties?city=Dhaka</strong><br>
+                Search properties by city name
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST /add-property</strong><br>
+                Add a new property to the blockchain
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST /update-property</strong><br>
+                Update an existing property on the blockchain
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh status every 30 seconds
+        setInterval(async () => {
+            try {
+                const response = await fetch('/status');
+                const status = await response.json();
+                console.log('Server status:', status.status);
+            } catch (error) {
+                console.error('Status check failed:', error);
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
